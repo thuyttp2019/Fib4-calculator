@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tính chỉ số FIB-4</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="privacy-badge" aria-label="Chế độ hoạt động ngoại tuyến và bảo mật">
+        <span class="privacy-dot" aria-hidden="true"></span>
+        <span>Hoạt động ngoại tuyến · Không lưu hay gửi dữ liệu</span>
+      </div>
+      <h1>Tính chỉ số FIB-4</h1>
+      <p class="subtitle">
+        Công cụ hỗ trợ tính chỉ số xơ hóa gan FIB-4 trực tiếp trên trình duyệt
+      </p>
+    </header>
+
+    <main class="card" aria-label="Biểu mẫu tính chỉ số FIB-4">
+      <form id="fib4-form" novalidate autocomplete="off">
+        <div class="form-grid">
+          <div class="field">
+            <label for="age">Tuổi</label>
+            <div class="input-wrapper">
+              <input
+                id="age"
+                name="age"
+                type="text"
+                inputmode="decimal"
+                placeholder="Ví dụ: 45"
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="age-error"
+              >
+              <span class="unit">tuổi</span>
+            </div>
+            <p class="field-error" id="age-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="ast">AST</label>
+            <div class="input-wrapper">
+              <input
+                id="ast"
+                name="ast"
+                type="text"
+                inputmode="decimal"
+                placeholder="Ví dụ: 38"
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="ast-error"
+              >
+              <span class="unit">U/L</span>
+            </div>
+            <p class="field-error" id="ast-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="alt">ALT</label>
+            <div class="input-wrapper">
+              <input
+                id="alt"
+                name="alt"
+                type="text"
+                inputmode="decimal"
+                placeholder="Ví dụ: 42"
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="alt-error"
+              >
+              <span class="unit">U/L</span>
+            </div>
+            <p class="field-error" id="alt-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="platelets">Số lượng tiểu cầu</label>
+            <div class="input-wrapper">
+              <input
+                id="platelets"
+                name="platelets"
+                type="text"
+                inputmode="decimal"
+                placeholder="Ví dụ: 210"
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="platelets-hint platelets-error"
+              >
+              <span class="unit">10⁹/L</span>
+            </div>
+            <p class="field-hint" id="platelets-hint">
+              Tương đương đơn vị G/L hoặc ×10³/µL
+            </p>
+            <p class="field-error" id="platelets-error" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="unit-warning" id="unit-warning" role="status" hidden></div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="calculate-btn">
+            Tính FIB-4
+          </button>
+          <button type="button" class="btn btn-secondary" id="reset-btn">
+            Xóa dữ liệu
+          </button>
+        </div>
+      </form>
+
+      <section class="result-panel" id="result-panel" aria-live="polite">
+        <div class="result-header">
+          <span class="result-label">Kết quả chỉ số FIB-4</span>
+        </div>
+        <div class="result-value is-empty" id="result-value">—</div>
+        <p class="result-note" id="result-note">
+          Nhập đủ 4 thông số hợp lệ và nhấn <strong>Tính FIB-4</strong> để xem kết quả.
+        </p>
+      </section>
+    </main>
+
+    <section class="info-card" aria-labelledby="clinical-info-title">
+      <h2 id="clinical-info-title">Công thức &amp; Giới hạn sử dụng lâm sàng</h2>
+
+      <div class="formula-box">
+        <div class="formula-label">Công thức tính</div>
+        <div class="formula-display" aria-label="FIB-4 bằng Tuổi nhân AST chia cho Tiểu cầu nhân căn bậc hai của ALT">
+          <span class="formula-lhs">FIB-4 =</span>
+          <span class="fraction">
+            <span class="numerator">Tuổi (năm) × AST (U/L)</span>
+            <span class="denominator">Tiểu cầu (10⁹/L) × √ALT (U/L)</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="limitations">
+        <h3>Lưu ý và giới hạn lâm sàng</h3>
+        <ul>
+          <li>
+            <strong>Chưa tự động phân loại xơ hóa:</strong> Phiên bản này chỉ hiển thị giá trị FIB-4 dạng số (2 chữ số thập phân). Việc diễn giải ngưỡng nguy cơ cần dựa trên bệnh nguyên cụ thể (viêm gan B mạn, viêm gan C mạn, đồng nhiễm HIV, bệnh gan nhiễm mỡ, bệnh gan do rượu...) và hướng dẫn chuyên môn hiện hành.
+          </li>
+          <li>
+            <strong>Vai trò hỗ trợ:</strong> FIB-4 là chỉ số ước lượng gián tiếp, không thay thế đánh giá lâm sàng toàn diện, đo độ đàn hồi gan (FibroScan/elastography) hoặc sinh thiết gan khi có chỉ định.
+          </li>
+          <li>
+            <strong>Giới hạn theo độ tuổi:</strong> Độ chính xác có thể giảm ở bệnh nhân <strong>&lt; 35 tuổi</strong> hoặc tăng giả ở bệnh nhân <strong>≥ 65 tuổi</strong>.
+          </li>
+          <li>
+            <strong>Bệnh lý cấp tính:</strong> Không đáng tin cậy trong <strong>viêm gan cấp</strong> hoặc đợt bùng phát tăng men gan (AST, ALT tăng cao cấp tính).
+          </li>
+          <li>
+            <strong>Nguyên nhân ngoài gan:</strong> Kết quả có thể sai lệch khi có <strong>giảm tiểu cầu không do xơ gan</strong> (ví dụ: sốt xuất huyết, nhiễm khuẩn huyết, giảm tiểu cầu miễn dịch, thuốc...) hoặc <strong>tăng AST nguồn gốc ngoài gan</strong> (tổn thương cơ, tiêu cơ vân...).
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>
+        Toàn bộ phép tính được thực hiện cục bộ trên thiết bị của bạn. Ứng dụng không lưu trữ và không truyền dữ liệu bệnh nhân ra bên ngoài.
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
