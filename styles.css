@@ -109,12 +109,134 @@ body {
 
 /* Cards */
 .card,
-.info-card {
+.info-card,
+.install-card {
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   padding: 28px;
+}
+
+.install-card {
+  padding: 18px 22px;
+}
+
+.install-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.install-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.install-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14);
+}
+
+.install-copy {
+  min-width: 0;
+}
+
+.install-title {
+  margin: 0 0 2px;
+  font-size: 0.96875rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.install-desc {
+  margin: 0;
+  font-size: 0.84375rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.btn-install {
+  flex-shrink: 0;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  height: 44px;
+  padding: 0 16px;
+  font-size: 0.90625rem;
+}
+
+.btn-install:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.install-guide {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.84375rem;
+  color: var(--text-secondary);
+}
+
+.install-guide summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.install-guide summary::-webkit-details-marker {
+  display: none;
+}
+
+.install-guide summary::after {
+  content: "+";
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.install-guide[open] summary::after {
+  content: "−";
+}
+
+.install-steps {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.install-platform {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.install-platform strong {
+  color: var(--text-primary);
+}
+
+.install-platform ol {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1.45;
 }
 
 /* Form */
@@ -748,6 +870,24 @@ body {
   .card,
   .info-card {
     padding: 20px;
+  }
+
+  .install-card {
+    padding: 16px;
+  }
+
+  .install-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-install {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .install-steps {
+    grid-template-columns: 1fr;
   }
 
   .form-grid {

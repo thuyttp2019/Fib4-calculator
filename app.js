@@ -350,6 +350,26 @@
     };
   }
 
+  /**
+   * Kiểm tra ứng dụng có đang chạy ở chế độ độc lập (PWA standalone) hay không.
+   */
+  function isStandaloneMode(win, nav) {
+    var w = win || (typeof window !== "undefined" ? window : null);
+    var n = nav || (typeof navigator !== "undefined" ? navigator : null);
+
+    if (w && typeof w.matchMedia === "function") {
+      if (w.matchMedia("(display-mode: standalone)").matches) {
+        return true;
+      }
+    }
+
+    if (n && n.standalone === true) {
+      return true;
+    }
+
+    return false;
+  }
+
   var api = {
     parseLocalizedNumber: parseLocalizedNumber,
     validateInputs: validateInputs,
@@ -358,6 +378,7 @@
     interpretFib4: interpretFib4,
     formatFib4ForDisplay: formatFib4ForDisplay,
     computeScaleGeometry: computeScaleGeometry,
+    isStandaloneMode: isStandaloneMode,
   };
 
   // Cho phép kiểm thử tự động trong Node.js mà không ảnh hưởng khi mở trực tiếp trên trình duyệt.
@@ -634,6 +655,111 @@
       clearResult();
       inputs.age.focus();
     });
+
+    initPwaInstall();
+    registerServiceWorker();
+  }
+
+  function initPwaInstall() {
+    var installSection = document.getElementById("install-section");
+    var installBtn = document.getElementById("install-btn");
+    var installGuide = document.getElementById("install-guide");
+
+    if (!installSection || !installBtn) {
+      return;
+    }
+
+    // Ẩn toàn bộ khu vực cài đặt khi ứng dụng đã mở ở chế độ standalone.
+    if (isStandaloneMode()) {
+      installSection.hidden = true;
+      return;
+    }
+
+    installSection.hidden = false;
+
+    // Trên iOS (Safari không hỗ trợ beforeinstallprompt), mở sẵn hướng dẫn cài đặt ngắn gọn nếu cần.
+    var ua = typeof navigator !== "undefined" && navigator.userAgent ? navigator.userAgent : "";
+    var isIos = /iPad|iPhone|iPod/.test(ua);
+    if (isIos && installGuide) {
+      installGuide.open = true;
+    }
+
+    var deferredPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", function (event) {
+      event.preventDefault();
+      deferredPrompt = event;
+      installBtn.hidden = false;
+      installSection.hidden = false;
+    });
+
+    installBtn.addEventListener("click", function () {
+      if (!deferredPrompt) {
+        return;
+      }
+      installBtn.disabled = true;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice
+        .then(function (choiceResult) {
+          if (choiceResult && choiceResult.outcome === "accepted") {
+            installSection.hidden = true;
+          }
+        })
+        .catch(function () {
+          // Bỏ qua lỗi hộp thoại cài đặt bị hủy.
+        })
+        .finally(function () {
+          deferredPrompt = null;
+          installBtn.disabled = false;
+          installBtn.hidden = true;
+        });
+    });
+
+    window.addEventListener("appinstalled", function () {
+      deferredPrompt = null;
+      installBtn.hidden = true;
+      installSection.hidden = true;
+    });
+
+    if (typeof window.matchMedia === "function") {
+      var standaloneQuery = window.matchMedia("(display-mode: standalone)");
+      var handleDisplayChange = function (e) {
+        if (e.matches) {
+          installSection.hidden = true;
+        }
+      };
+      if (typeof standaloneQuery.addEventListener === "function") {
+        standaloneQuery.addEventListener("change", handleDisplayChange);
+      }
+    }
+  }
+
+  function registerServiceWorker() {
+    if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) {
+      return;
+    }
+
+    // Chỉ đăng ký Service Worker trên HTTPS hoặc localhost (tránh lỗi khi mở file:// trực tiếp).
+    var protocol = window.location && window.location.protocol;
+    var hostname = window.location && window.location.hostname;
+    var isSecureOrigin =
+      protocol === "https:" || hostname === "localhost" || hostname === "127.0.0.1";
+
+    if (!isSecureOrigin) {
+      return;
+    }
+
+    function doRegister() {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function () {
+        // Không làm gián đoạn ứng dụng nếu trình duyệt không cho phép đăng ký Service Worker.
+      });
+    }
+
+    if (document.readyState === "complete") {
+      doRegister();
+    } else {
+      window.addEventListener("load", doRegister);
+    }
   }
 
   if (document.readyState === "loading") {

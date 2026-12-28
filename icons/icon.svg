@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="FIB-4 Calculator icon">
+  <defs>
+    <linearGradient id="bg-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#138a80"/>
+      <stop offset="55%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0a5852"/>
+    </linearGradient>
+    <linearGradient id="liver-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e6fffa"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed clinical teal background -->
+  <rect width="512" height="512" rx="108" fill="url(#bg-teal)"/>
+
+  <!-- Subtle inner border highlight -->
+  <rect x="16" y="16" width="480" height="480" rx="94" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="3"/>
+
+  <!-- Stylized minimalist liver silhouette -->
+  <g transform="translate(0, 6)">
+    <path
+      d="M 118 266
+         C 92 248, 86 200, 98 158
+         C 110 118, 152 96, 206 96
+         C 232 96, 250 104, 266 116
+         C 288 108, 326 108, 366 116
+         C 402 124, 424 136, 422 152
+         C 420 168, 398 184, 362 198
+         C 326 212, 294 218, 264 230
+         C 238 240, 212 264, 178 274
+         C 152 282, 132 276, 118 266 Z"
+      fill="url(#liver-fill)"
+    />
+    <!-- Subtle falciform ligament division -->
+    <path
+      d="M 266 114 C 258 148, 252 182, 246 212"
+      fill="none"
+      stroke="#0f766e"
+      stroke-width="11"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <!-- Clean medical FIB-4 wordmark -->
+  <text
+    x="256"
+    y="398"
+    text-anchor="middle"
+    fill="#ffffff"
+    font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
+    font-size="108"
+    font-weight="800"
+    letter-spacing="2"
+  >FIB-4</text>
+</svg>

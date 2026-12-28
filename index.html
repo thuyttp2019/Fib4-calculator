@@ -4,15 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tính chỉ số FIB-4</title>
+  <meta name="description" content="Công cụ hỗ trợ tính chỉ số FIB-4 và phân tầng nguy cơ xơ hóa gan tiến triển theo hướng dẫn EASL–EASD–EASO 2024 (MASLD).">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="application-name" content="FIB-4 Calculator">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="FIB-4">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <div class="page">
     <header class="header">
-      <div class="privacy-badge" aria-label="Tính toán trực tiếp trên thiết bị và bảo mật dữ liệu">
+      <div class="privacy-badge" aria-label="Tính toán trực tiếp trên thiết bị, hỗ trợ dùng ngoại tuyến và bảo mật dữ liệu">
         <span class="privacy-dot" aria-hidden="true"></span>
-        <span>Tính toán trực tiếp trên thiết bị · Không lưu hay gửi dữ liệu</span>
+        <span>Tính toán trực tiếp trên thiết bị · Hỗ trợ dùng ngoại tuyến</span>
       </div>
       <h1>Tính chỉ số FIB-4</h1>
       <p class="subtitle">
@@ -175,6 +186,50 @@
       </section>
     </main>
 
+    <section class="install-card" id="install-section" aria-label="Cài đặt ứng dụng" hidden>
+      <div class="install-header">
+        <div class="install-brand">
+          <img
+            class="install-icon"
+            src="./icons/icon-192.png"
+            alt="Biểu tượng FIB-4 Calculator"
+            width="40"
+            height="40"
+          >
+          <div class="install-copy">
+            <h2 class="install-title">Cài đặt lên màn hình chính</h2>
+            <p class="install-desc">
+              Mở như ứng dụng độc lập và sử dụng được cả khi mất Internet sau lần tải đầu tiên.
+            </p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-install" id="install-btn" hidden>
+          Cài đặt ứng dụng
+        </button>
+      </div>
+
+      <details class="install-guide" id="install-guide">
+        <summary>Hướng dẫn cài đặt thủ công (iPhone &amp; Android)</summary>
+        <div class="install-steps">
+          <div class="install-platform">
+            <strong>Trên iPhone / iPad (Safari):</strong>
+            <ol>
+              <li>Mở trang web bằng trình duyệt <strong>Safari</strong>.</li>
+              <li>Nhấn biểu tượng <strong>Chia sẻ</strong> (hình vuông có mũi tên lên).</li>
+              <li>Chọn <strong>Thêm vào MH chính</strong> (<em>Add to Home Screen</em>) → nhấn <strong>Thêm</strong>.</li>
+            </ol>
+          </div>
+          <div class="install-platform">
+            <strong>Trên Android (Chrome):</strong>
+            <ol>
+              <li>Nhấn nút <strong>Cài đặt ứng dụng</strong> phía trên nếu hiển thị.</li>
+              <li>Hoặc nhấn biểu tượng menu <strong>⋮</strong> (góc trên bên phải) → chọn <strong>Cài đặt ứng dụng</strong> (<em>Install app</em>) hoặc <strong>Thêm vào màn hình chính</strong>.</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+    </section>
+
     <section class="info-card" aria-labelledby="clinical-info-title">
       <h2 id="clinical-info-title">Công thức &amp; Lưu ý khi sử dụng</h2>
 
@@ -246,7 +301,7 @@
       <p>
         Toàn bộ phép tính được thực hiện cục bộ trên thiết bị của bạn. Ứng dụng không lưu trữ và không truyền dữ liệu bệnh nhân ra bên ngoài.
       </p>
-      <p class="version-line">Version 1.1</p>
+      <p class="version-line">Version 1.2</p>
     </footer>
   </div>
 </body>
