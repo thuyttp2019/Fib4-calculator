@@ -10,13 +10,13 @@
 <body>
   <div class="page">
     <header class="header">
-      <div class="privacy-badge" aria-label="Chế độ hoạt động ngoại tuyến và bảo mật">
+      <div class="privacy-badge" aria-label="Tính toán trực tiếp trên thiết bị và bảo mật dữ liệu">
         <span class="privacy-dot" aria-hidden="true"></span>
-        <span>Hoạt động ngoại tuyến · Không lưu hay gửi dữ liệu</span>
+        <span>Tính toán trực tiếp trên thiết bị · Không lưu hay gửi dữ liệu</span>
       </div>
       <h1>Tính chỉ số FIB-4</h1>
       <p class="subtitle">
-        Công cụ hỗ trợ tính chỉ số xơ hóa gan FIB-4 trực tiếp trên trình duyệt
+        Công cụ hỗ trợ tính toán và phân tầng nguy cơ xơ hóa gan tiến triển theo chỉ số FIB-4
       </p>
     </header>
 
@@ -116,14 +116,67 @@
           <span class="result-label">Kết quả chỉ số FIB-4</span>
         </div>
         <div class="result-value is-empty" id="result-value">—</div>
+        <p class="precision-note" id="precision-note" hidden></p>
         <p class="result-note" id="result-note">
-          Nhập đủ 4 thông số hợp lệ và nhấn <strong>Tính FIB-4</strong> để xem kết quả.
+          Nhập đủ 4 thông số hợp lệ và nhấn <strong>Tính FIB-4</strong> để xem kết quả và phiên giải.
         </p>
+
+        <div class="interpretation-box" id="interpretation-box" hidden>
+          <div class="risk-badge-row">
+            <span class="risk-badge" id="risk-badge"></span>
+          </div>
+
+          <div class="risk-scale" id="risk-scale" hidden>
+            <div class="risk-scale-bar" aria-hidden="true">
+              <div class="scale-segment scale-low" id="scale-segment-low"></div>
+              <div class="scale-segment scale-intermediate" id="scale-segment-intermediate"></div>
+              <div class="scale-segment scale-high" id="scale-segment-high"></div>
+              <div class="scale-marker" id="scale-marker">
+                <span class="scale-marker-pin"></span>
+              </div>
+            </div>
+            <div class="risk-scale-ticks" aria-hidden="true">
+              <span class="scale-tick scale-tick-start">0</span>
+              <span class="scale-tick scale-tick-low" id="scale-tick-low">1.30</span>
+              <span class="scale-tick scale-tick-high" id="scale-tick-high">2.67</span>
+              <span class="scale-tick scale-tick-end">≥ 4.0</span>
+            </div>
+            <div class="risk-scale-legend">
+              <span class="legend-item"><span class="legend-dot dot-low"></span>Thấp</span>
+              <span class="legend-item"><span class="legend-dot dot-intermediate"></span>Trung gian</span>
+              <span class="legend-item"><span class="legend-dot dot-high"></span>Cao</span>
+            </div>
+          </div>
+
+          <div class="age-advisory" id="age-advisory" role="status" hidden></div>
+
+          <div class="clinical-guidance" id="clinical-guidance" hidden>
+            <div class="guidance-item">
+              <span class="guidance-title">Phiên giải kết quả</span>
+              <p class="guidance-text" id="interpretation-text"></p>
+            </div>
+            <div class="guidance-item">
+              <span class="guidance-title">Khuyến nghị đánh giá tiếp theo</span>
+              <div class="guidance-text" id="recommendation-text"></div>
+            </div>
+            <p class="high-risk-caveat" id="high-risk-caveat" hidden></p>
+            <div class="threshold-meta" id="threshold-meta">
+              <div class="meta-row">
+                <span class="meta-label">Ngưỡng đang áp dụng:</span>
+                <span class="meta-value" id="active-threshold-text"></span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Căn nguyên áp dụng:</span>
+                <span class="meta-value" id="active-etiology-text"></span>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 
     <section class="info-card" aria-labelledby="clinical-info-title">
-      <h2 id="clinical-info-title">Công thức &amp; Giới hạn sử dụng lâm sàng</h2>
+      <h2 id="clinical-info-title">Công thức &amp; Lưu ý khi sử dụng</h2>
 
       <div class="formula-box">
         <div class="formula-label">Công thức tính</div>
@@ -137,24 +190,55 @@
       </div>
 
       <div class="limitations">
-        <h3>Lưu ý và giới hạn lâm sàng</h3>
+        <h3>Lưu ý khi sử dụng</h3>
         <ul>
           <li>
-            <strong>Chưa tự động phân loại xơ hóa:</strong> Phiên bản này chỉ hiển thị giá trị FIB-4 dạng số (2 chữ số thập phân). Việc diễn giải ngưỡng nguy cơ cần dựa trên bệnh nguyên cụ thể (viêm gan B mạn, viêm gan C mạn, đồng nhiễm HIV, bệnh gan nhiễm mỡ, bệnh gan do rượu...) và hướng dẫn chuyên môn hiện hành.
+            Các ngưỡng phiên giải trên áp dụng cho đánh giá nguy cơ xơ hóa gan tiến triển ở người trưởng thành mắc hoặc nghi ngờ MASLD.
           </li>
           <li>
-            <strong>Vai trò hỗ trợ:</strong> FIB-4 là chỉ số ước lượng gián tiếp, không thay thế đánh giá lâm sàng toàn diện, đo độ đàn hồi gan (FibroScan/elastography) hoặc sinh thiết gan khi có chỉ định.
+            Không mặc định áp dụng các ngưỡng này cho viêm gan B, viêm gan C hoặc các căn nguyên bệnh gan khác.
           </li>
           <li>
-            <strong>Giới hạn theo độ tuổi:</strong> Độ chính xác có thể giảm ở bệnh nhân <strong>&lt; 35 tuổi</strong> hoặc tăng giả ở bệnh nhân <strong>≥ 65 tuổi</strong>.
+            Không sử dụng FIB-4 để phân tầng xơ hóa trong bệnh lý cấp tính hoặc viêm gan cấp.
           </li>
           <li>
-            <strong>Bệnh lý cấp tính:</strong> Không đáng tin cậy trong <strong>viêm gan cấp</strong> hoặc đợt bùng phát tăng men gan (AST, ALT tăng cao cấp tính).
+            Thận trọng khi AST, ALT hoặc số lượng tiểu cầu thay đổi do các nguyên nhân không liên quan đến xơ hóa gan.
           </li>
           <li>
-            <strong>Nguyên nhân ngoài gan:</strong> Kết quả có thể sai lệch khi có <strong>giảm tiểu cầu không do xơ gan</strong> (ví dụ: sốt xuất huyết, nhiễm khuẩn huyết, giảm tiểu cầu miễn dịch, thuốc...) hoặc <strong>tăng AST nguồn gốc ngoài gan</strong> (tổn thương cơ, tiêu cơ vân...).
+            FIB-4 là công cụ phân tầng nguy cơ, không phải phương pháp xác định chính xác giai đoạn xơ hóa F0–F4.
+          </li>
+          <li>
+            Công cụ hỗ trợ quyết định lâm sàng, không thay thế đánh giá của bác sĩ.
           </li>
         </ul>
+      </div>
+
+      <div class="references">
+        <h3>Tài liệu tham khảo</h3>
+        <ol class="reference-list">
+          <li>
+            <span class="reference-citation">
+              EASL–EASD–EASO Clinical Practice Guidelines on the management of metabolic dysfunction-associated steatotic liver disease (MASLD), 2024.
+            </span>
+            <a
+              class="reference-link"
+              href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11299976/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >https://pmc.ncbi.nlm.nih.gov/articles/PMC11299976/</a>
+          </li>
+          <li>
+            <span class="reference-citation">
+              AASLD Practice Guidance on the clinical assessment and management of nonalcoholic fatty liver disease, 2023.
+            </span>
+            <a
+              class="reference-link"
+              href="https://doi.org/10.1097/HEP.0000000000000323"
+              target="_blank"
+              rel="noopener noreferrer"
+            >https://doi.org/10.1097/HEP.0000000000000323</a>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -162,6 +246,7 @@
       <p>
         Toàn bộ phép tính được thực hiện cục bộ trên thiết bị của bạn. Ứng dụng không lưu trữ và không truyền dữ liệu bệnh nhân ra bên ngoài.
       </p>
+      <p class="version-line">Version 1.1</p>
     </footer>
   </div>
 </body>
